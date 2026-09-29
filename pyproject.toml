@@ -1,0 +1,9 @@
+[project]
+name = "marctools"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pymarc>=5.4.0",
+]
