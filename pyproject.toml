@@ -5,5 +5,10 @@ description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "fastmarc",
+    "pandas>=3.1.2",
     "pymarc>=5.4.0",
 ]
+
+[tool.uv.sources]
+fastmarc = { git = "https://github.com/RvanB/fastmarc.git" }
