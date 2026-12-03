@@ -25,11 +25,10 @@ def main():
 
     files_flat = find_marc_files(input)
 
-    file_values = {"filename": [], "index": [], "values": []}
+    file_values = {"filename": [], "index": [], "value": []}
 
     for file in files_flat:
-        with open(file, "rb") as f:
-            reader = fastmarc.MARCReader(f).build_index()
+        with open(file, "rb") as f, fastmarc.MARCReader(f) as reader:
             values = reader.get_all_values(fieldspec)
 
             for i, field_contents in enumerate(values):

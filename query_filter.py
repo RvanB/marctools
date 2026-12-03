@@ -32,19 +32,20 @@ def main():
 
     with open(output, "wb") as out_file:
         for file in files_flat:
-            with open(file, "rb") as f:
-                reader = fastmarc.MARCReader(f).add_index("", fieldspec).build_index()
-                values = reader.get_all_values(fieldspec)
+            with open(file, "rb") as f, fastmarc.MARCReader(f) as reader:
+                # One search per file: an index would cost a full pass of its own.
                 results = reader.search(fieldspec, query)
+                if not results:
+                    continue
 
-                if results:
-                    if output_started:
-                        print()
-                    print(f"File: {file}")
-                    output_started = True
-                    
+                values = reader.get_all_values(fieldspec)
+                if output_started:
+                    print()
+                print(f"File: {file}")
+                output_started = True
+
                 for i, idx in enumerate(results):
-                    record = reader.get_record(idx)
+                    record = reader[idx]
 
                     # Append record to output file as binary marc
                     out_file.write(record.as_marc())
